@@ -12,10 +12,23 @@ const imageExtensions = new Map([
   ["image/avif", ".avif"]
 ]);
 
+function urlExists(url) {
+  return url && ["http:", "https:", "file:"].includes(url.protocol);
+}
+
 function isImageUrl(value) {
   const url = URL.parse(value);
-  return url && ["http:", "https:", "file:"].includes(url.protocol)
-    && /\.(png|jpe?g|gif|webp|svg|bmp|ico|avif)$/i.test(url.pathname);
+  if (!urlExists(url)) return false;
+
+  const imageFormats = new Set(["png", "jpg", "jpeg", "gif", "webp", "svg", "bmp", "ico", "avif"]);
+
+  const pathMatch = url.pathname.match(/\.(png|jpe?g|gif|webp|svg|bmp|ico|avif)$/i);
+  const queryFormat = url.searchParams.get("format")?.toLowerCase() || url.searchParams.get('fm')?.toLowerCase() || null;
+
+
+  return urlExists(url) && ["http:", "https:", "file:"].includes(url.protocol) 
+    && (pathMatch || imageFormats.has(queryFormat));
+
 }
 
 function imageFilename(url, type) {

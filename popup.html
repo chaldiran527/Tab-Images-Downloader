@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Images Downloader</title>
+<style>
+    body {
+      font-family: system-ui, sans-serif;
+      width: 380px;
+      margin: 0;
+      padding: 16px;
+    }
+    h2 {
+      margin: 0 0 14px 0;
+      font-size: 1.2rem;
+    }
+    #downloader-container {
+      max-height: 300px;
+      overflow-y: auto;
+      margin-bottom: 12px;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+    }
+    .downloader-item {
+      display: block;
+      padding: 6px;
+      border-radius: 6px;
+      background: #f5f5f5;
+      position: relative;
+      cursor: pointer;
+    }
+    .downloader-item:hover {
+      background: #ebebeb;
+    }
+    .downloader-item:has(input:checked) {
+      outline: 2px solid #2563eb;
+    }
+    .downloader-item input {
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      z-index: 1;
+    }
+    .thumbnail {
+      display: block;
+      width: 100%;
+      height: 86px;
+      object-fit: contain;
+      background: white;
+      border-radius: 4px;
+    }
+    .thumbnail[hidden] {
+      display: none;
+    }
+    .thumbnail-placeholder {
+      display: grid;
+      place-items: center;
+      height: 86px;
+      padding: 0 8px;
+      color: #555;
+      font-size: 0.75rem;
+      text-align: center;
+    }
+    .thumbnail-placeholder[hidden] {
+      display: none;
+    }
+    #hover-preview {
+      position: fixed;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      z-index: 100;
+      background: white;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      padding: 8px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.3);
+      pointer-events: none;
+    }
+    #hover-preview[hidden] {
+      display: none;
+    }
+    #hover-preview img {
+      max-width: min(340px, calc(100vw - 34px));
+      max-height: min(240px, calc(100vh - 34px));
+      display: block;
+      border-radius: 4px;
+    }
+    .selection-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+    #select-all-btn {
+      cursor: pointer;
+      padding: 6px 10px;
+    }
+
+    /* Download button */
+    #download-btn {
+      width: 100%;
+      padding: 11px 16px;
+      font-size: 1rem;
+      font-weight: 500;
+      cursor: pointer;
+      background: #2563eb;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+    #download-btn:hover {
+      background: #1d4ed8;
+    }
+    #download-btn:disabled {
+      background: #94a3b8;
+      cursor: not-allowed;
+    }
+    #download-btn svg {
+      width: 18px;
+      height: 18px;
+    }
+
+    .empty-message {
+      color: #666;
+      font-size: 0.9rem;
+      padding: 12px 0;
+      grid-column: 1 / -1;
+    }
+    #status {
+      min-height: 1.2em;
+      margin: 0 0 8px;
+      color: #9a3412;
+      font-size: 0.85rem;
+    }
+  </style>
+</head>
+<body>
+
+  <h2>Tab Images Downloader</h2>
+
+  <div class="selection-controls">
+    <button id="select-all-btn" type="button" disabled>Select all</button>
+    <span id="selected-count">0 selected</span>
+  </div>
+
+  <div id="downloader-container">
+    <div class="empty-message">Loading image tabs...</div>
+  </div>
+
+  <div id="hover-preview" hidden>
+    <img id="preview-image" alt="Enlarged image preview">
+  </div>
+
+  <p id="status" role="status" aria-live="polite"></p>
+  <button id="download-btn" disabled>
+    <!-- Download icon -->
+    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+            d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+    </svg>
+    <span id="download-label">Download</span>
+  </button>
+
+  <script src="jszip.min.js"></script>
+  <script src="image-source.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

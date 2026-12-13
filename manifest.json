@@ -6,7 +6,8 @@
     "permissions": [
         "tabs",
         "downloads",
-        "pageCapture"
+        "pageCapture",
+        "scripting"
     ],
     "host_permissions":[
         "<all_urls>"

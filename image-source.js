@@ -16,9 +16,23 @@ function urlExists(url) {
   return url && ["http:", "https:", "file:"].includes(url.protocol);
 }
 
+async function isPageImage(tab) {
+ //alert(document.body.firstElementChild.tagName)
+  try {
+    const [injection] = await chrome.scripting.executeScript({
+      target: { tabId: tab.id},
+      func: () => document.contentType.startsWith("image/")
+    });
+    return injection?.result === true;    
+  } catch { // A script injection fails if the tab is restricted or the page is not fully loaded.
+    return false;
+  }
+}
+
 function isImageUrl(value) {
   const url = URL.parse(value);
   if (!urlExists(url)) return false;
+  // if (!isImage(url)) return false;
 
   const imageFormats = new Set(["png", "jpg", "jpeg", "gif", "webp", "svg", "bmp", "ico", "avif"]);
 

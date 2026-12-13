@@ -1,3 +1,4 @@
+//Define the elements in the popup
 const container = document.getElementById("downloader-container");
 const selectAllButton = document.getElementById("select-all-btn");
 const selectedCount = document.getElementById("selected-count");
@@ -17,9 +18,13 @@ function setEmptyMessage(message) {
   container.replaceChildren(element);
 }
 
-function renderImageTabs(tabs) {
+async function renderImageTabs(tabs) {
+  const candidates = tabs.filter(tab => urlExists(URL.parse(tab.url)));
+  const matches = await Promise.all(candidates.map(tab =>
+    isImageUrl(tab.url) || isPageImage(tab)
+  ));
   container.replaceChildren();
-  entries = tabs.filter(tab => isImageUrl(tab.url)).map(createImageEntry);
+  entries = candidates.filter((tab, index) => matches[index]).map(createImageEntry);
   if (!entries.length) setEmptyMessage("No image tabs found in this window.");
   updateSelected();
 
